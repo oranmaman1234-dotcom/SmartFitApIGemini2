@@ -13,7 +13,7 @@ const router = express.Router();
 
 
 // 🤖 יצירת תוכנית אימון עם AI
-router.post("/generate" , generateWorkout);
+router.post("/generate", verifyToken, generateWorkout);
 
 
 // 👤 כל התוכניות של המשתמש המחובר

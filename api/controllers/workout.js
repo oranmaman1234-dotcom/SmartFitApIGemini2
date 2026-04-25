@@ -159,18 +159,3 @@ exports.deleteWorkout = async (req, res) => {
     }
 };
 
-/**
- * פונקציה זמנית לאבחון - מריצה בדיקה אילו מודלים זמינים לך במפתח ה-API
- */
-async function debugModels() {
-    try {
-        const models = await genAI.listModels();
-        console.log("✅ Connection successful. Available models for your key:");
-        models.models.forEach(m => console.log(`- ${m.name}`));
-    } catch (e) {
-        console.error("❌ Connection failed. Check your API Key or Internet connection.");
-    }
-}
-
-// הסר את ההערה מהשורה הבאה פעם אחת כדי לראות את רשימת המודלים בטרמינל כשהשרת עולה
-debugModels();
