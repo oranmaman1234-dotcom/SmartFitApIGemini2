@@ -1,5 +1,5 @@
 const express = require("express");
-const { createOrUpdateUser } = require("../controllers/user");
+const { createOrUpdateUser , updateUser } = require("../controllers/user");
 const { verifyToken } = require("../authMiddleware");
 const router = express.Router();
 
