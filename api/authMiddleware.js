@@ -4,7 +4,7 @@ const verifyToken = async (req, res, next) => {
     try {
         const token = req.headers.authorization;
         console.log(req.headers.authorization);
-console.log(req.user);
+        console.log(req.user);
 
         if (!token) {
             return res.status(401).json({ message: "No token" });
