@@ -8,7 +8,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 // 🏋️ יצירת תוכנית אימון עם AI
 exports.generateWorkout = async (req, res) => {
     try {
-        const uid = req.body.uid;
+       const uid = req.user.uid;
 
         // 1. מציאת המשתמש במסד הנתונים
         const user = await User.findOne({ firebaseUid: uid });
@@ -130,7 +130,7 @@ User details:
 // 👤 קבלת כל התוכניות של המשתמש
 exports.getUserWorkouts = async (req, res) => {
     try {
-        const uid = req.params.uid || req.body.uid; // וודא איך ה-uid עובר אצלך
+        const uid = req.user.uid; // וודא איך ה-uid עובר אצלך
         const workouts = await Workout.find({ userId: uid }).sort({ createdAt: -1 });
         res.json(workouts);
     } catch (error) {

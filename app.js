@@ -29,8 +29,8 @@ app.use(bodyParser.urlencoded({ extended: true })); // Parse request body
 const userRoutes = require("./api/routes/user");
 const workoutRoutes = require("./api/routes/workout");
 // 🔥 ROUTES
-app.use("/api/user", userRoutes);
-app.use("/api/workout", workoutRoutes);
+app.use("/user", userRoutes);
+app.use("/workout", workoutRoutes);
 
 
 module.exports = app;

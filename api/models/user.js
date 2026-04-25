@@ -11,6 +11,11 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    name: {
+        type: String,
+        trim: true,
+        default: ""
+    },
 
     gender: {
         type: String,

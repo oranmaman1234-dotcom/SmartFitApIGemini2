@@ -7,6 +7,7 @@ exports.createOrUpdateUser = async (req, res) => {
         const email = req.user.email;
 
         const {
+            name,
             age,
             height,
             weight,
@@ -22,6 +23,7 @@ exports.createOrUpdateUser = async (req, res) => {
             user = new User({
                 firebaseUid: uid,
                 email,
+                name,
                 age,
                 height,
                 weight,
@@ -31,6 +33,7 @@ exports.createOrUpdateUser = async (req, res) => {
                 gender
             });
         } else {
+            user.name = name ?? user.name;
             user.age = age ?? user.age;
             user.height = height ?? user.height;
             user.weight = weight ?? user.weight;
@@ -42,6 +45,8 @@ exports.createOrUpdateUser = async (req, res) => {
 
         await user.save();
 
+        console.log(user);
+        
         res.json(user);
 
     } catch (error) {
@@ -60,6 +65,7 @@ exports.updateUser = async (req, res) => {
         }
 
         const {
+            name,
             age,
             height,
             weight,
@@ -69,7 +75,7 @@ exports.updateUser = async (req, res) => {
             gender
         } = req.body;
 
-        // 🔥 עדכון מלא
+        user.name = name ?? user.name;
         user.age = age ?? user.age;
         user.height = height ?? user.height;
         user.weight = weight ?? user.weight;
@@ -85,5 +91,24 @@ exports.updateUser = async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Update failed" });
+    }
+};
+
+exports.getUserByFirebaseUid = async (req, res) => {
+    try {
+        const uid = req.user.uid;
+console.log(uid);
+
+        const user = await User.findOne({ firebaseUid: uid });
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        res.json(user);
+
+    } catch (err) {
+        console.error("getUserByFirebaseUid error:", err);
+        res.status(500).json({ message: "Server error" });
     }
 };
