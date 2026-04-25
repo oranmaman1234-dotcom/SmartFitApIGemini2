@@ -1,20 +1,26 @@
-const admin = require("./config/firebase");
+const admin = require("firebase-admin");
 
-exports.verifyToken = async (req, res, next) => {
+const verifyToken = async (req, res, next) => {
     try {
         const token = req.headers.authorization;
 
         if (!token) {
-            return res.status(401).json({ message: "No token provided" });
+            return res.status(401).json({ message: "No token" });
         }
 
-        const decoded = await admin.auth().verifyIdToken(token);
+        const decodedToken = await admin.auth().verifyIdToken(token);
 
-        req.user = decoded; // uid, email וכו'
+        req.user = {
+            uid: decodedToken.uid,
+            email: decodedToken.email
+        };
+
         next();
 
     } catch (err) {
-        console.error("Auth error:", err);
-        res.status(401).json({ message: "Unauthorized" });
+        console.error("verifyToken error:", err);
+        res.status(401).json({ message: "Invalid token" });
     }
 };
+
+module.exports = { verifyToken };
